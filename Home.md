@@ -7,6 +7,7 @@ _Webpack 是德国开发者 Tobias Koppers 开发的模块加载器Instagram 工
 * webpack -p for building once for production (minification)
 * webpack --watch for continuous incremental build in development (fast!)
 * webpack -d to include source maps
+
 ## Compile-to-JS languages
 npm install babel-loader coffee-loader
 简单配置文件
