@@ -33,3 +33,4 @@ npm install babel-loader coffee-loader
     // you can now require('file') instead of require('file.coffee')
     extensions: ['', '.js', '.json', '.coffee'] 
   }
+https://github.com/petehunt/webpack-howto
