@@ -10,22 +10,25 @@ _Webpack 是德国开发者 Tobias Koppers 开发的模块加载器Instagram 工
 
 ## Compile-to-JS languages
 npm install babel-loader coffee-loader
+
 简单配置文件
-// webpack.config.js
-module.exports = {
-  entry: './main.js',
-  output: {
-    filename: 'bundle.js'       
-  },
-  module: {
-    loaders: [
-      { test: /\.coffee$/, loader: 'coffee-loader' },
-      { test: /\.js$/, loader: 'babel-loader' }
-    ]
-  }
-};
+
+`// webpack.config.js`
+`module.exports = {`
+  `entry: './main.js',`
+  `output: {`
+    `filename: 'bundle.js'       `
+  `},`
+  `module: {`
+    `loaders: [`
+      `{ test: /\.coffee$/, loader: 'coffee-loader' },`
+      `{ test: /\.js$/, loader: 'babel-loader' }`
+    `]`
+  `}`
+`};`
 
 加入如下模块，在使用require时可以不加后缀
+
  resolve: {
     // you can now require('file') instead of require('file.coffee')
     extensions: ['', '.js', '.json', '.coffee'] 
