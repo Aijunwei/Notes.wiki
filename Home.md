@@ -34,3 +34,52 @@ npm install babel-loader coffee-loader
     extensions: ['', '.js', '.json', '.coffee'] 
   }
 https://github.com/petehunt/webpack-howto
+## Stylesheets and images
+`require('./bootstrap.css');`
+`require('./myapp.less');`
+
+`var img = document.createElement('img');`
+`img.src = require('./glyph.png');`
+
+module.exports = {
+
+  entry: './main.js',
+
+  output: {
+
+    path: './build', // This is where images AND js will go
+
+    publicPath: 'http://mycdn.com/', // This is used to generate URLs to e.g. images
+
+    filename: 'bundle.js'
+
+  },
+
+  module: {
+
+    loaders: [
+
+      { test: /\.less$/, loader: 'style-loader!css-loader!less-loader' }, // use ! to chain loaders
+
+      { test: /\.css$/, loader: 'style-loader!css-loader' },
+
+      {test: /\.(png|jpg)$/, loader: 'url-loader?limit=8192'} // inline base64 URLs for <=8k images, direct URLs for the rest
+
+    ]
+
+  }
+
+};
+
+## 多个入口
+`// webpack.config.js    `    
+  `module.exports = {    `    
+  `entry: {    `    
+    `Profile: './profile.js',    `    
+    `Feed: './feed.js'     `    
+  `},     `    
+  `output: {   `    
+    `path: 'build',    `    
+    `filename: '[name].js' // Template based on keys in entry above    `       
+  `}     `         
+`};  `         
