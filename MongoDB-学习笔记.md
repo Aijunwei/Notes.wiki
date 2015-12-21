@@ -24,3 +24,30 @@ _文档的键是字符串。除了少数例外情况，键可以使用任意UTF-
 {"Name":"mengxiangyue","sex":"nan"}  
 当第一个文档插入时，集合就会被创建。  
 db.col.insert({test:'test'})会创建col集合，并插入文档{test:'test'}  
+db.col.findOne()用于查询  
+6. MongoDB类型  
+String Integer Boolean Double Min/Max keys（将一个值与 BSON（二进制的 JSON）元素的最低值和最高值相对比。）  
+Arrays、Timestamp、Object、Null、Symbol符号、Object ID 对象ID，用于创建文档的ID、Binary Data二进制数据、Code 代码类型、Regular expression 正则表达式  
+
+7. 连接数据库  
+mongodb://localhost/session  
+mongodb://admin:123456@localhost/ 
+ 
+8. 创建数据库  
+use DATABASE_NAME，MongoDB shell下如果已经存在会切换到该数据库下 
+ 
+9. 删除数据库  
+db.dropDatabase()  
+
+10. 插入文档（行）  
+db.COLLECTION_NAME.insert(document)  
+`db.col.insert({title: 'MongoDB 教程',   `  
+    `description: 'MongoDB 是一个 Nosql 数据库',  `  
+    `by: '菜鸟教程',`  
+    `url: 'http://www.runoob.com',`  
+    `tags: ['mongodb', 'database', 'NoSQL'],`  
+    `likes: 100`  
+`})`  
+
+db.col.find() 用于查看col集合内的数据记录  
+插入文档你也可以使用 db.col.save(document) 命令。如果不指定 _id 字段 save() 方法类似于 insert() 方法。如果指定 _id 字段，则会更新该 _id 的数据。  
