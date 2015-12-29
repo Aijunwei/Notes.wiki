@@ -130,9 +130,10 @@ path.dirname('/foo/bar/baz/asdf/quux')
 例：'dist/js/[name].js'
 
 可以使用如下变量:   
-[name]:模块集的名字，即entry中的key。  
-[hash]:编译的hash值，和模块集的代码有关，hash在代码改变时会随之改变，用于生成环境下解决客户端缓存的问题。  
-[chunkhash]:模块集名称的hash值，不可以与[hash]同时使用。  
+
+1）[name]:模块集的名字，即entry中的key。  
+2）[hash]:编译的hash值，和模块集的代码有关，hash在代码改变时会随之改变，用于生成环境下解决客户端缓存的问题。  
+3）[chunkhash]:模块集名称的hash值，不可以与[hash]同时使用。  
 
 3. output.chunkFilename: 用于指定非程序入口模块集的文件名称   
 可以使用如下变量：  
