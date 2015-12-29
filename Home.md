@@ -146,4 +146,4 @@ path.dirname('/foo/bar/baz/asdf/quux')
 
 4) [chunkhash]: 代表模块集名称的hash值，注意chunkhash与hash不能同时使用  
 
-4.output.publicPath: 用来生成url，指定域名
+4.output.publicPath: 用来生成url，指定域名；output.publicPath指定webpack模块打包后在服务器的路径
