@@ -121,3 +121,28 @@ path.dirname('/foo/bar/baz/asdf/quux')
 
 ## __dirname:
 在任何模块文件内部，可以使用__dirname变量获取当前模块文件所在目录的完整绝对路径  
+
+## output option是个对象类型的值，option下的每个属性都可能会影响webpack模块打包结果  
+
+1. output.path：字符串类型的值，指定webpack的输出文件路径
+
+2. output.filename: 字符串类型，指定模块集生成的文件名字，在path路径下：  
+例：'dist/js/[name].js'
+
+可以使用如下变量:   
+[name]:模块集的名字，即entry中的key。  
+[hash]:编译的hash值，和模块集的代码有关，hash在代码改变时会随之改变，用于生成环境下解决客户端缓存的问题。  
+[chunkhash]:模块集名称的hash值，不可以与[hash]同时使用。  
+
+3. output.chunkFilename: 用于指定非程序入口模块集的文件名称   
+可以使用如下变量：  
+
+◾[id]: 代表模块集的id
+
+◾[name]: 代表模块集的名称，和require.ensure的第三个参数，具体可以自行测试  
+
+◾[hash]: 代表编译hash值，与模块集的代码有关，如果模块集的代码有修改，hash值也会变，这个在生成环境里可以解决客户端的缓存问题  
+
+◾[chunkhash]: 代表模块集名称的hash值，注意chunkhash与hash不能同时使用  
+
+
