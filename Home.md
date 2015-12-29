@@ -135,7 +135,7 @@ path.dirname('/foo/bar/baz/asdf/quux')
 2）[hash]:编译的hash值，和模块集的代码有关，hash在代码改变时会随之改变，用于生成环境下解决客户端缓存的问题。  
 3）[chunkhash]:模块集名称的hash值，不可以与[hash]同时使用。  
 
-3. output.chunkFilename: 用于指定非程序入口模块集的文件名称   
+3.output.chunkFilename: 用于指定非程序入口模块集的文件名称   
 可以使用如下变量：  
 
 1) [id]: 代表模块集的id
@@ -146,4 +146,4 @@ path.dirname('/foo/bar/baz/asdf/quux')
 
 4) [chunkhash]: 代表模块集名称的hash值，注意chunkhash与hash不能同时使用  
 
-
+4.output.publicPath: 用来生成url
