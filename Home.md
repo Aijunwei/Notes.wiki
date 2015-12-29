@@ -138,12 +138,12 @@ path.dirname('/foo/bar/baz/asdf/quux')
 3. output.chunkFilename: 用于指定非程序入口模块集的文件名称   
 可以使用如下变量：  
 
-◾[id]: 代表模块集的id
+1) [id]: 代表模块集的id
 
-◾[name]: 代表模块集的名称，和require.ensure的第三个参数，具体可以自行测试  
+2) [name]: 代表模块集的名称，和require.ensure的第三个参数 
 
-◾[hash]: 代表编译hash值，与模块集的代码有关，如果模块集的代码有修改，hash值也会变，这个在生成环境里可以解决客户端的缓存问题  
+3) [hash]: 代表编译hash值，与模块集的代码有关，如果模块集的代码有修改，hash值也会变，这个在生成环境里可以解决客户端的缓存问题  
 
-◾[chunkhash]: 代表模块集名称的hash值，注意chunkhash与hash不能同时使用  
+4) [chunkhash]: 代表模块集名称的hash值，注意chunkhash与hash不能同时使用  
 
 
