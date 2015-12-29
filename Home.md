@@ -82,4 +82,42 @@ module.exports = {
     `path: 'build',    `    
     `filename: '[name].js' // Template based on keys in entry above    `       
   `}     `         
-`};  `         
+`};  `     
+
+# Webpack 配置文件
+ require('path');   
+Nodejs的Path对象，用于处理目录的对象。  
+**比较实用的方法：**   
+1. path.normalize(p) 格式化路径   
+示例：  
+`path.normalize('/foo/bar//baz/asdf/quux/..');`  
+`=> '/foo/bar/baz/asdf'`  
+
+2. path.join([path1],[path2],[...]) 路径合并 （将所有名称用path.seq串联起来，然后用normailze格式化） 
+示例：  
+1
+2
+` path.join('///foo', 'bar', '//baz/asdf', 'quux', '..');`  
+`=>'/foo/bar/baz/asdf'`  
+ 
+3. path.resolve([from...],to) 路径寻航，相当于不断的调用cd命令到指定目录  
+
+4. path.relative(from,to) 相对路径 返回某个路径下，另一个路径的相对位置串  
+
+示例：  
+` path.relative('C:\\orandea\\test\\aaa', 'C:\\orandea\\impl\\bbb')`  
+`=>'..\\..\\impl\\bbb'`  
+ 
+`path.relative('/data/orandea/test/aaa', '/data/orandea/impl/bbb')`  
+`=>'../../impl/bbb'`  
+
+5. path.dirname(p) 返回目录名字  
+示例：  
+path.dirname('/foo/bar/baz/asdf/quux')  
+=>'/foo/bar/baz/asdf'  
+
+6. path.basename(p, [ext]) 文件名称
+ 特点：返回指定的文件名，返回结果可排除[ext]后缀字符串
+
+## __dirname:
+在任何模块文件内部，可以使用__dirname变量获取当前模块文件所在目录的完整绝对路径  
