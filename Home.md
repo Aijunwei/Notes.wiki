@@ -149,3 +149,16 @@ path.dirname('/foo/bar/baz/asdf/quux')
 4.output.publicPath: 用来生成url，指定域名；output.publicPath指定webpack模块打包后在服务器的路径  
 
 5.externals: 不需要经过webpack处理的第三方库，但是会成为生成的模块（bundle.js）的依赖  
+
+# Webpack and Compass
+http://www.checkme.tw/wordpress/react-webpack-generator/  
+http://browniefed.com/blog/2014/12/24/webpack-and-compass/  
+
+`{`  
+  `test   : /.scss$/,`  
+  `loader : ExtractTextPlugin.extract(`  
+     `'style-loader', `  
+     `'css-loader!sass-loader?includePaths[]=' `  
+      `+ path.resolve(__dirname, './node_modules/compass-mixins/lib')`  
+  `)`  
+`}`  
