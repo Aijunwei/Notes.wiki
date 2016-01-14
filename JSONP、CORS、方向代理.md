@@ -19,7 +19,15 @@ ticker.js
 `</script>`  
 
 所谓的 **JSONP 服务**（或 Remote JSON Service）是一种带有附加功能的 Web 服务，该功能支持在特定于用户的函数调用中打包返回的 JSON 数据。这种方法依赖于接受回调函数名作为请求参数的远程服务。然后该服务生成对该函数的调用，将 JSON 数据作为参数传递，在到达客户端时将其插入 Web 页面并开始执行。
+## Jquery 支持JSONP
+`jQuery.getJSON(url+"&callback=?", function(data) {`  
+    `alert("Symbol: " + data.symbol + ", Price: " + data.price);`  
+`});`  
+
+
 # CORS
+跨域资源共享（CORS ）是一种网络浏览器的技术规范，它为Web服务器定义了一种方式，允许网页从不同的域访问其资源。而这种访问是被同源策略所禁止的。CORS系统定义了一种浏览器和服务器交互的方式来确定是否允许跨域请求。 它是一个妥协，有更大的灵活性，但比起简单地允许所有这些的要求来说更加安全。
+
 # 方向代理
 # PreFlight Request
 # HTTP
