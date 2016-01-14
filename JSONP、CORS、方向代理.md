@@ -28,6 +28,34 @@ ticker.js
 # CORS
 跨域资源共享（CORS ）是一种网络浏览器的技术规范，它为Web服务器定义了一种方式，允许网页从不同的域访问其资源。而这种访问是被同源策略所禁止的。CORS系统定义了一种浏览器和服务器交互的方式来确定是否允许跨域请求。 它是一个妥协，有更大的灵活性，但比起简单地允许所有这些的要求来说更加安全。
 
+`function createCORSRequest(method, url) {  `  
+  `var xhr = new XMLHttpRequest();  `  
+  `if ("withCredentials" in xhr) {  `  
+    `// 此时即支持CORS的情况  `  
+    `// 检查XMLHttpRequest对象是否有“withCredentials”属性  `  
+    `// “withCredentials”仅存在于XMLHTTPRequest2对象里  `  
+    `xhr.open(method, url, true);  `  
+   
+  `} else if (typeof!= "undefined") {  `  
+   
+    `// 否则检查是否支持XDomainRequest，IE8和IE9支持  `  
+    `// XDomainRequest仅存在于IE中，是IE用于支持CORS请求的方式  `  
+    `xhr = new XDomainRequest();  `  
+    `xhr.open(method, url);  `  
+   
+  `} else {  `  
+   
+    `// 否则，浏览器不支持CORS  `  
+    `xhr = null;  `  
+   
+  `}  `  
+  `return xhr;  `  
+`}  `  
+   
+`var xhr = createCORSRequest('GET', url);  `  
+`if (!xhr) {  `
+  `throw new Error('CORS not supported');  `  
+`}`  
 服务器端对于CORS的支持，主要就是通过设置Access-Control-Allow-Origin来进行的。如果浏览器检测到相应的设置，就可以允许Ajax进行跨域的访问。
 
 Apache：Apache需要使用mod_headers模块来激活HTTP头的设置，它默认是激活的。你只需要在Apache配置文件的<Directory>, <Location>, <Files>或<VirtualHost>的配置里加入以下内容即可：
