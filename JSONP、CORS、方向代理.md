@@ -17,6 +17,8 @@ ticker.js
 `// load the script`  
 `document.getElementsByTagName('head')[0].appendChild(script); `  
 `</script>`  
+
+所谓的 **JSONP 服务**（或 Remote JSON Service）是一种带有附加功能的 Web 服务，该功能支持在特定于用户的函数调用中打包返回的 JSON 数据。这种方法依赖于接受回调函数名作为请求参数的远程服务。然后该服务生成对该函数的调用，将 JSON 数据作为参数传递，在到达客户端时将其插入 Web 页面并开始执行。
 # CORS
 # 方向代理
 # PreFlight Request
