@@ -42,8 +42,7 @@
 		`Toast.makeText(getReactApplicationContext(),message,duration).show();`  
 	`}`  
 `}`  
-
-2. Register the Module  
+2.Register the Module  
 `package com.packagema;`  
 `import com.facebook.react.bridge.ReactApplicationContext;`  
 `import com.facebook.react.ReactPackage;`  
