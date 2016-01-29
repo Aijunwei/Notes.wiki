@@ -63,3 +63,10 @@
   		`return modules;`  
 	`}`  
 `} `  
+3. 在activity中加入package
+`  @Override`   
+    `protected List<ReactPackage> getPackages() {`   
+      `return Arrays.<ReactPackage>asList(`   
+        `new MainReactPackage(),`  
+        `new ExampleReactPackage());`  
+    `}`  
