@@ -32,3 +32,4 @@ D. 折叠后margin的计算：
 `</div>`  
 子div高度为0，margin-top和margin-bottom折叠为100px
  
+https://www.w3.org/TR/2011/REC-CSS2-20110607/box.html
