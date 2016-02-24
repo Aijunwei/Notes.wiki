@@ -14,4 +14,5 @@ C. 垂直方向
 
 D. 折叠后margin的计算：  
 1. 在margin都是正数的情况下，会取其中margin较大的值为最终 margin值。  
-2. 参与折叠的margin中有正值，有负值。如果，毗邻的margin中有正值，同时存在负值会怎样呢？有正有负，先取出负margin中绝对值最大的，然后，和正marin值最大的magin，相加。
+2. 参与折叠的margin中有正值，有负值。如果，毗邻的margin中有正值，同时存在负值会怎样呢？有正有负，先取出负margin中绝对值最大的，然后，和正marin值最大的magin，相加。   
+3. 参与折叠的margin都是负值。`0-max（abs（margin-top,margin-bottom））` 
