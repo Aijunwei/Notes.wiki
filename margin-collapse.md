@@ -17,13 +17,13 @@ D. 折叠后margin的计算：
 2. 参与折叠的margin中有正值，有负值。如果，毗邻的margin中有正值，同时存在负值会怎样呢？有正有负，先取出负margin中绝对值最大的，然后，和正marin值最大的magin，相加。   
 3. 参与折叠的margin都是负值。`0-max（abs（margin-top,margin-bottom））`   
 
-4. 浮动元素/inline-block的元素/绝对定位元素的margin不会和垂直方向上的其他元素的margin折叠
+4.浮动元素/inline-block的元素/绝对定位元素的margin不会和垂直方向上的其他元素的margin折叠
 
 浮动元素的margin在垂直方向上也不会发生 margin折叠，即使和它相邻的子元素，也不会。
 
-5. 创建了块级格式化内容的元素，不和它的子元素发生margin折叠 
+5.创建了块级格式化内容的元素，不和它的子元素发生margin折叠 
  
-4. 元素自身的margin-bottom和margin-top相邻时也会折叠  
+6.元素自身的margin-bottom和margin-top相邻时也会折叠  
 
 自身margin-bottom和margin-top相邻，只能是自身内容为空，垂直方向上border、padding为0。例：  
 
