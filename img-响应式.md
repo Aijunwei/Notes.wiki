@@ -11,3 +11,10 @@ https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content
   `<source media="(min-width: 32em)" srcset="med.jpg">`  
   `<img src="small.jpg" alt="The wolf runs through the snow.">`  
 `</picture>`  
+
+# 背景图响应式
+
+`background-image:url(http://img02.taobaocdn.com/tps/i2/T10s3JXn4XXXXnbIAn-105-160.png);/* 普通屏幕 */`  
+`background-image: -webkit-image-set(`  
+    `url(http://img02.taobaocdn.com/tps/i2/T10s3JXn4XXXXnbIAn-105-160.png) 1x,`  
+    `url(http://img04.taobaocdn.com/tps/i4/T1947tXmJhXXcCfooh-210-320.png) 2x);/* Retina */`  
