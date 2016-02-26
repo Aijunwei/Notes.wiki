@@ -12,7 +12,7 @@ https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content
   `<img src="small.jpg" alt="The wolf runs through the snow.">`  
 `</picture>`  
 
-Chrome46 有时候需要清款存才能切换图片
+Chrome46 浏览器测试 有时候需要清款存才能切换图片（大图变小图时）
 # 背景图响应式
 
 `background-image:url(http://img02.taobaocdn.com/tps/i2/T10s3JXn4XXXXnbIAn-105-160.png);/* 普通屏幕 */`  
