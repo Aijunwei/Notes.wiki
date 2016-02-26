@@ -4,6 +4,7 @@
 浏览器会根据sizes属性和w描述的值计算各个图片的有效像素密度，并且依据用户的屏幕的像素密度、缩放、以及网络情况等自动选择图片。  
 https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content
 `sizes="(max-width: 360px) calc(100vw - 20px), 128px"`表示当视区宽度不大于360像素时候，图片宽度为整个视区宽度减去20像素的大小；其他时候是128px。  
+Chrome46 浏览器测试 有时候需要清款存才能切换图片（大图变小图时）
 
 # Art direction-based selection
 `<picture>`  
@@ -12,7 +13,15 @@ https://html.spec.whatwg.org/multipage/embedded-content.html#embedded-content
   `<img src="small.jpg" alt="The wolf runs through the snow.">`  
 `</picture>`  
 
-Chrome46 浏览器测试 有时候需要清款存才能切换图片（大图变小图时）
+`<picture>` 
+    `<source srcset="smaller_landscape.jpg" media="(max-width: 40em) and (orientation: landscape)">`  
+    `<source srcset="smaller_portrait.jpg" media="(max-width: 40em) and (orientation: portrait)">`  
+    `<source srcset="default_landscape.jpg" media="(min-width: 40em) and (orientation: landscape)">`  
+    `<source srcset="default_portrait.jpg" media="(min-width: 40em) and (orientation: portrait)">`  
+    `<img srcset="default_landscape.jpg" alt="My default image">`  
+`</picture>`  
+
+
 # 背景图响应式
 
 `background-image:url(http://img02.taobaocdn.com/tps/i2/T10s3JXn4XXXXnbIAn-105-160.png);/* 普通屏幕 */`  
