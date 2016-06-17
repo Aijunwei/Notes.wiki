@@ -84,7 +84,7 @@ push()和pop()之间来回掉数据,大概格式
 
 `另一个页面`  
 `onPress={`  
-&nbsp;`()=>{`  
+`()=>{`  
 `if(this.props.extraParams  && this.props.extraParams.callBack){`  
 `this.props.extraParams.callBack({...});`  
 `}`  
