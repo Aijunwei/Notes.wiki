@@ -73,21 +73,21 @@
 # Navigator
 1. push 传参：  
 push()和pop()之间来回掉数据,大概格式
-`onPress={this.navigator.push({`
-`location:''`
-`extramParams:{`
-`param1,`
-`callBack:()=>this.setState({...});`
-`}`
-`});`
-`}`
+`onPress={this.navigator.push({`  
+`location:''`  
+`extramParams:{`  
+`param1,`  
+`callBack:()=>this.setState({...});`  
+`}`  
+`});`  
+`}`  
 
-`　　　　　　　　另一个页面`
-　　　　　　　`onPress={`
-　　　　　　　　　　　`()=>{`
-　　　　　　　　　　　　　　`if(this.props.extraParams  && this.props.extraParams.callBack){`
-　　　　　　　　　　　　　　　　`this.props.extraParams.callBack({...});`
-　　　　　　　　　　　　　　`}`
-　　　　　　　　　　　　　　`this.props.navigator.pop();`
-　　　　　　　　　　　　`}`
-　　　　　　　`}`
+`另一个页面`  
+`onPress={`  
+`()=>{`  
+`if(this.props.extraParams  && this.props.extraParams.callBack){`  
+`this.props.extraParams.callBack({...});`  
+`}`  
+`this.props.navigator.pop();`  
+`}`  
+`}`  
