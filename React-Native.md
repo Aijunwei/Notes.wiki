@@ -92,4 +92,5 @@ push()和pop()之间来回掉数据,大概格式
 `}`  
 `}`  
 2. NavigationBar，LeftButton显示数据根据state的变化更新：  
-  NavigationBarRouteMapper.LeftButton=NavigationBarRouteMapper.LeftButton.bind(this);通过bind(this),使得LeftButton中可以访问到state或者props
+`  NavigationBarRouteMapper.LeftButton=NavigationBarRouteMapper.LeftButton.bind(this);`  
+通过bind(this),使得LeftButton中可以访问到state或者props
