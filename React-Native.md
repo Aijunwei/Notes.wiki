@@ -100,4 +100,4 @@ push()和pop()之间来回掉数据,大概格式
 `InteractionManager.runAfterInteractions(() => {  
       alert('哈哈 转场动画结束了！'); 
     });`  
-例如：把拉去服务器数据的工作放到InteractionManager.runAfterInteractions中做
+例如：把拉去服务器数据的工作放到InteractionManager.runAfterInteractions中做，在获取数据完成之前先渲染一个简单的占位界面（部分界面），动画完成后改变state，再渲染完整页面，这样就不会导致丢帧卡顿。
