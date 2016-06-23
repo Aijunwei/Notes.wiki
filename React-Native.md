@@ -94,3 +94,10 @@ push()和pop()之间来回掉数据,大概格式
 2. NavigationBar，LeftButton显示数据根据state的变化更新：  
 `  NavigationBarRouteMapper.LeftButton=NavigationBarRouteMapper.LeftButton.bind(this);`  
 通过bind(this),使得LeftButton中可以访问到state或者props
+# Navigator转场动画卡顿问题  
+1. http://reactnative.cn/docs/0.22/performance.html#content  
+2. 为了避免这种情况，一种简单粗暴的办法就是在转场动画中不要让js来干别的事情  
+`InteractionManager.runAfterInteractions(() => {  
+      alert('哈哈 转场动画结束了！'); 
+    });`  
+例如：把拉去服务器数据的工作放到InteractionManager.runAfterInteractions中做
