@@ -11,4 +11,4 @@ onclick 兼容各个版本浏览器.例： `element.onclick=function(){alert(thi
    
 addEventListener 兼容ie9以及之后和其他浏览器，**事件名称click，load**，`element.addEventListener('click',function(e){},false),element.removeEventListener('click',function,false)`;第三个参数为false时在冒泡阶段除非，true则在捕获阶段触发。响应函数的作用域为触发事件的element;解除事件响应需要参数一模一样（此时第二个参数不可以使用匿名函数）。  可以加多个onclick事件
 
-attachEvent：ie8以及之前版本；**事件名称需要加on，如onclick，onload**；例：`element.attachEvent('onclick',function(){});detachEvent('onclick',function(){})`;响应函数的作用域是全局对象，window。可以加多个onclick事件
+attachEvent：ie8以及之前版本；**事件名称需要加on，如onclick，onload**；例：`element.attachEvent('onclick',function(){});detachEvent('onclick',function(){})`;响应函数的作用域是全局对象，window。同样需要移除事件时，需要保持参数一致，不可以使用匿名函数；可以加多个onclick事件
