@@ -21,7 +21,7 @@ attachEvent：ie8和opera；**事件名称需要加on，如onclick，onload**；
  ` element['on'+type]=handler;`  
  `},`  
  `removeHanlder: function(element,type,handler){`  
-  ` if(elementremoveEventListener){`  
+  ` if(element.removeEventListener){`  
   `element.removeEventListener(type,handler,false);`  
   `}else if(element.detachEvent){`  
   ` element.detachEvent('on'+type,handler);`  
