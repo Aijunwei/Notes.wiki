@@ -5,4 +5,4 @@
 https://github.com/zloirock/core-js#ecmascript-6-object
 暂时使用core-js库  
 ### react事件解耦 提升性能  
-在使用事件绑定，如<Component onClick={this.listener.bind(this)} /> 会导致每次onClick的引用都不一样，相当于props改变了，导致不需要的re-render，解决方案，不在组件中bind(this),在构造函数中保存引用，this.listener=this.listener.bind(this);另一种方式使用EventEmitter3库，用EventEmitter来做事件相关的，不给组件添加onClick类的事件类型的props，而且能够将组件解耦。https://github.com/primus/eventemitter3
+在使用事件绑定，如<Component onClick={this.listener.bind(this)} /> 会导致每次onClick的引用都不一样，相当于props改变了，导致不需要的re-render，解决方案，不在组件中bind(this),在构造函数中保存引用，this.listener=this.listener.bind(this);另一种方式使用EventEmitter3库，用EventEmitter来做事件相关的，不给组件添加onClick类的事件类型的props，而且能够将组件解耦。（需要把EventEmitter当做属性传递到子组件中，用于触发事件，相当于子组件触发父组件的listener）https://github.com/primus/eventemitter3
