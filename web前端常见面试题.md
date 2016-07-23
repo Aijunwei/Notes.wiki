@@ -13,4 +13,16 @@ _使用闭包代替全局变量_
  ` console.log(test);`  
 }`  
 })()`  
-_函数外或在其他函数中访问某一函数内部的参数_
+_函数外或在其他函数中访问某一函数内部的参数_  
+_在函数执行之前为要执行的函数提供具体参数_  
+某些情况下，是无法为要执行的函数提供参数，只能在函数执行之前，提前提供参数。
+
+有哪些情况是延迟执行？
+
+如：`setTimeOut `
+
+     `setInterval`
+
+     `Ajax callbacks`
+
+     `event handler[el.onclick=func 、 el.attachEvent("onclick",func)]`
