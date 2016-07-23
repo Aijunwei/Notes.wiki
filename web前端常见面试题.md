@@ -161,3 +161,6 @@ _jquery实现jsonp跨域_
         `timeout:3000  `  
     `});  `  
 3)  ` $.get('http://crossdomain.com/services.php?callback=?', {name: encodeURIComponent('tester')}, function (json) { for(var i in json) alert(i+":"+json[i]); }, 'jsonp');  `  
+2. 跨域资源共享（CORS ）  
+CORS是一个W3C标准，全称是"跨域资源共享"（Cross-origin resource sharing）。  
+它允许浏览器向跨源服务器，发出XMLHttpRequest请求，从而克服了AJAX只能同源使用的限制。  
