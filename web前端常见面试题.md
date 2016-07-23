@@ -160,3 +160,4 @@ _jquery实现jsonp跨域_
         `},  `  
         `timeout:3000  `  
     `});  `  
+3)  ` $.get('http://crossdomain.com/services.php?callback=?', {name: encodeURIComponent('tester')}, function (json) { for(var i in json) alert(i+":"+json[i]); }, 'jsonp');  `  
