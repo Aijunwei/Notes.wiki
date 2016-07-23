@@ -141,3 +141,22 @@ hashtable的结构记录 是否重复，效率高。
 `<?php>  `
     `echo 'JSONP_getUsers(["paco","john","lili"])';//返回一个js函数的调用  `
 `?>  `  
+_jquery实现jsonp跨域_  
+1)` $.getJSON("http://crossdomain.com/services.php?callback=?",  `
+    `function(result) {  `
+        `for(var i in result) {  `
+            `alert(i+":"+result[i]);//循环输出a:1,b:2,etc.  `
+        `}  `
+    `});  `  
+2)  `$.ajax({  `  
+        `url:"http://crossdomain.com/services.php",  `  
+        `dataType:'jsonp',  `  
+        `data:'',  `  
+        `jsonp:'callback',  `  
+        `success:function(result) {  `  
+            `for(var i in result) {  `  
+                `alert(i+":"+result[i]);//循环输出a:1,b:2,etc.  `  
+            `}  `  
+        `},  `  
+        `timeout:3000  `  
+    `});  `  
