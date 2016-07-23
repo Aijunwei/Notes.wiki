@@ -124,3 +124,20 @@ hashtable的结构记录 是否重复，效率高。
  `return res;`
 `}`  
 
+# 跨域解决方案  
+1.使用JSONP跨域  
+利用script不受同源策略的限制，所以我们可以通过script标签引入一个js或者是一个其他后缀形式（如php，jsp等）的文件，此文件返回一个js函数的调用，如返回JSONP_getUsers(["paco","john","lili"])，也就是说此文件返回的结果调用了JSONP_getUsers函数，并且把["paco","john","lili"]传进去，这个["paco","john","lili"]是一个用户列表。那么如果此时我们的页面中有一个JSONP_getUsers函数，那么JSONP_getUsers就被调用到，并且传入了用户列表。此时就实现了在本域获取其他域数据的功能，也就是跨域。
+实现例子如下：
+`//本域为baidu.com  `  
+`<script>  `  
+    `function JSONP_getUsers(users){  `  
+        `console.dir(users);  `  
+    `}  `  
+`</script>  `  
+`//加载google.com的getUsers.php  `  
+`<script src="http://www.google.com/getUsers.php"></script>  `  
+`需要google.com提供支持，getUsers.php代码如下：`
+`[html] view plain copy print?在CODE上查看代码片派生到我的代码片`
+`<?php>  `
+    `echo 'JSONP_getUsers(["paco","john","lili"])';//返回一个js函数的调用  `
+`?>  `  
