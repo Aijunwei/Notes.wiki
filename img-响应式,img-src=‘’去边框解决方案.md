@@ -27,4 +27,10 @@ Chrome46 浏览器测试 有时候需要清款存才能切换图片（大图变�
 `background-image:url(http://img02.taobaocdn.com/tps/i2/T10s3JXn4XXXXnbIAn-105-160.png);/* 普通屏幕 */`  
 `background-image: -webkit-image-set(`  
     `url(http://img02.taobaocdn.com/tps/i2/T10s3JXn4XXXXnbIAn-105-160.png) 1x,`  
-    `url(http://img04.taobaocdn.com/tps/i4/T1947tXmJhXXcCfooh-210-320.png) 2x);/* Retina */`  
+    `url(http://img04.taobaocdn.com/tps/i4/T1947tXmJhXXcCfooh-210-320.png) 2x);/* Retina */`   
+# img 标签无src或者src=''，使用opacity的方式隐藏，border:0无效    
+`   img[src=""],img:not([src]){
+
+      opacity:0;
+
+ }`
