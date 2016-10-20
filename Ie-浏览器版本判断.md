@@ -92,12 +92,11 @@ else if(isEdge)
       }  
    }  
 
-
-
+//by ajw
 	IEVersion: function() {
 			var userAgent = navigator.userAgent; //取得浏览器的userAgent字符串
 			var isIE = userAgent.indexOf("compatible") > -1 && userAgent.indexOf("MSIE") > -1 //判断是否IE浏览器
-			var isEdge = userAgent.indexOf("Windows NT 6.1; Trident/7.0;") > -1 && !isIE; //判断是否IE的Edge浏览器
+			var isEdge = userAgent.indexOf("Windows NT 6.1;") > -1 &&userAgent.indexOf("Trident/7.0;")>-1; //判断是否IE的Edge浏览器 &&!isIE
 			var version=userAgent.split(";"); 
 			var trim_Version=version[1].replace(/[ ]/g,""); 
 			if (isIE) {
@@ -108,7 +107,7 @@ else if(isEdge)
 				}
 				else if(trim_Version=="MSIE9.0"){
 					return 9;
-				}else if(trim_Version=="MSIE9.0"){
+				}else if(trim_Version=="MSIE8.0"){
 					return 8;
 				}else if(trim_Version=="MSIE7.0"){
 					return 7;
@@ -116,8 +115,8 @@ else if(isEdge)
 					return 0;//更低版本
 				}
 			} else if (isEdge) {
-				return "Edge";
+				return 12;//用12代替Edge
 			} else {
-				return "-1"; //非IE
+				return -1; //非IE
 			}
 		},
