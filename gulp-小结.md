@@ -149,3 +149,23 @@ var rev = require('gulp-rev'); //文件名加md5后缀
      `.pipe(rev.manifest())`
      `.pipe(gulp.dest(productDir+'/images'));`
 `});`
+
+# gulp-uglify压缩js
+//压缩js (md5)
+`gulp.task('minifyjs',['clean:js'],function() {`
+    `return gulp.src('dest/js/*.js')`
+        `//.pipe(gulp.dest(productDir+'/js'))    //输出main.js到文件夹`
+        `//.pipe(rename({suffix: '.min'}))   //rename压缩后的文件名`
+        `.pipe(uglify())    //压缩`
+        `.pipe(rev())`
+        `.pipe(gulp.dest(productDir+'/js'))//输出`
+        `.pipe(rev.manifest())`
+        `.pipe(gulp.dest(productDir+'/js'));  `
+`});`
+
+# gulp-ruby-sass 编译scss成css
+`gulp.task('scssify', function () {`
+    `return sass('dest/css/*.scss').pipe(gulp.dest('dest/css'));`
+`});`
+
+
