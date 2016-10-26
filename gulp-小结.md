@@ -1,0 +1,32 @@
+# gulp-data  
+Generate a data object from a variety of sources: json, front-matter, databases, promises, anything... and set it to the file object for other plugins to consume.
+从json，数据库，promise等任何资源中生成一个对象，提供给其他插件。  
+这一个插件是我在使用ejs模板的时候偶然发现的。当时我正苦恼于如何将数据打入到ejs中，以便我通过gulp创造出属于我的html。它绝对是一个利器。
+gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参   
+
+
+`gulp.task('ejs', function(){  
+
+   return gulp.src(tplDir + '/**/*.html')  
+        .pipe(data(function (file) {   
+            var filePath = file.path;  
+            //新闻详细页  
+            if(/\\news\\/.test(filePath)){  
+              //  distDir='./dest/news';  
+                return Object.assign(JSON.parse(fs.readFileSync(tplDir + '/global.json')), {  
+                local: JSON.parse(fs.readFileSync( path.join(path.dirname(filePath),'newsItem.json')))  
+                });   
+            }  
+            // global.json 全局数据，页面中直接通过属性名调用  
+            return Object.assign(JSON.parse(fs.readFileSync(tplDir + '/global.json')), {  
+                // local: 每个页面对应的数据，页面中通过 local.属性 调用  
+                local: JSON.parse(fs.readFileSync( path.join(path.dirname(filePath), path.basename(filePath, '.html') +   '.json')))  
+            })   
+        }))  
+        .pipe(ejs().on('error', function(err) {  
+            gutil.log(err);  
+            this.emit('end');  
+        }))  
+        .pipe(gulp.dest(distDir));  
+});  
+`    
