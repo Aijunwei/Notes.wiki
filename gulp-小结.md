@@ -9,6 +9,8 @@ gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参
 
    `return gulp.src(tplDir + '/**/*.html')`
         `.pipe(data(function (file) { `
+***
+
             `var filePath = file.path;`
             `//新闻详细页`
             `if(/\\news\\/.test(filePath)){`
@@ -29,3 +31,4 @@ gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参
         `}))`
         `.pipe(gulp.dest(distDir));`
 `});`
+
