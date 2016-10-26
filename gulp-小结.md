@@ -26,6 +26,9 @@ gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参
         `}))`
         `.pipe(gulp.dest(distDir));`
 `});`
+# 
+***
+
 #browser-sync  
 用于开发环境下浏览器自动重载，在代码改变后能够自动刷新浏览器。  
 // 静态服务器
