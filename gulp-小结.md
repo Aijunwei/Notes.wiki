@@ -5,28 +5,27 @@ Generate a data object from a variety of sources: json, front-matter, databases,
 gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参   
 
 
-``gulp.task('ejs', function(){  `
+gulp.task('ejs', function(){
 
-   `return gulp.src(tplDir + '/**/*.html')  `
-        `.pipe(data(function (file) {   `
-            `var filePath = file.path;  `
-            `//新闻详细页  `
-            `if(/\\news\\/.test(filePath)){  `
-              `//  distDir='./dest/news';  `
-                `return Object.assign(JSON.parse(fs.readFileSync(tplDir + '/global.json')), {  `
-                `local: JSON.parse(fs.readFileSync( path.join(path.dirname(filePath),'newsItem.json')))  `
-                `});   `
-            `}  `
-            `// global.json 全局数据，页面中直接通过属性名调用  `
-            `return Object.assign(JSON.parse(fs.readFileSync(tplDir + '/global.json')), {  `
-                `// local: 每个页面对应的数据，页面中通过 local.属性 调用  `
-                `local: JSON.parse(fs.readFileSync( path.join(path.dirname(filePath), path.basename(filePath, '.html') +   '.json')))  `
-            `})   `
-        `}))  `
-        `.pipe(ejs().on('error', function(err) {  `
-            `gutil.log(err);  `
-            `this.emit('end');  `
-        `}))  `
-        `.pipe(gulp.dest(distDir));  `
-`});  `
-``    `
+   return gulp.src(tplDir + '/**/*.html')
+        .pipe(data(function (file) { 
+            var filePath = file.path;
+            //新闻详细页
+            if(/\\news\\/.test(filePath)){
+              //  distDir='./dest/news';
+                return Object.assign(JSON.parse(fs.readFileSync(tplDir + '/global.json')), {
+                local: JSON.parse(fs.readFileSync( path.join(path.dirname(filePath),'newsItem.json')))
+                }); 
+            }
+            // global.json 全局数据，页面中直接通过属性名调用
+            return Object.assign(JSON.parse(fs.readFileSync(tplDir + '/global.json')), {
+                // local: 每个页面对应的数据，页面中通过 local.属性 调用
+                local: JSON.parse(fs.readFileSync( path.join(path.dirname(filePath), path.basename(filePath, '.html') + '.json')))
+            }) 
+        }))
+        .pipe(ejs().on('error', function(err) {
+            gutil.log(err);
+            this.emit('end');
+        }))
+        .pipe(gulp.dest(distDir));
+});
