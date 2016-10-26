@@ -26,71 +26,6 @@ gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参
         `}))`
         `.pipe(gulp.dest(distDir));`
 `});`
-# 
-***
-
-#browser-sync  
-用于开发环境下浏览器自动重载，在代码改变后能够自动刷新浏览器。  
-// 静态服务器
-`var gulp        = require('gulp');`
-`var browserSync = require('browser-sync')`
-`````````gulp.task('browser-sync', function() {`````````
-    `````````browserSync.init({`````````
-        `````````server: {`````````
-            `````````baseDir: "./"`````````
-        `````````}`````````
-    `````````});`````````
-`````````});`````````
-参考链接 http://www.browsersync.cn/docs/gulp/
-browserSync.reload
-// 静态服务器 + 监听 scss/html 文件
-`gulp.task('serve', ['sass'], function() {`
-
-    `browserSync.init({`
-        `server: "./app"`
-    `});`
-
-    `gulp.watch("app/scss/*.scss", ['sass']);`
-    `gulp.watch("app/*.html").on('change', reload);`
-`});`
-
-`// scss编译后的css将注入到浏览器里实现更新`
-`gulp.task('sass', function() {`
-    `return gulp.src("app/scss/*.scss")`
-        `.pipe(sass())`
-        `.pipe(gulp.dest("app/css"))`
-        `.pipe(reload({stream: true}));`
-`});`
-有时候，您可能只是想完全重新加载页面 (例如，处理一堆JS文件后), 但您希望在任务发生后重载。这将在 gulp 4.x.x 时变得更容易, 但现在您可以做到以下几点： (确保您 return 从您的工作流 ，以确保 browserSync.reload() 被调用在正确的时间。  
-// 处理完JS文件后返回流
-`gulp.task('js', function () {`
-    `return gulp.src('js/*js')`
-        `.pipe(browserify())`
-        `.pipe(uglify())`
-        `.pipe(gulp.dest('dist/js'));`
-`});`
-
-`// 创建一个任务确保JS任务完成之前能够继续响应`
-`// 浏览器重载`
-`gulp.task('js-watch', ['js'], browserSync.reload);`
-
-`// 使用默认任务启动Browsersync，监听JS文件`
-`gulp.task('serve', ['js'], function () {`
-
-    `// 从这个项目的根目录启动服务器`
-    `browserSync({`
-        `server: {`
-            `baseDir: "./"`
-        `}`
-    `});`
-
-    `// 添加 browserSync.reload 到任务队列里`
-    `// 所有的浏览器重载后任务完成。`
-    `gulp.watch("js/*.js", ['js-watch']);`
-`});`
-
-***
-
 #  gulp-imagemin 压缩图片  
 Minify PNG, JPEG, GIF and SVG images with imagemin  
 `const gulp = require('gulp');`
@@ -174,4 +109,69 @@ var rev = require('gulp-rev'); //文件名加md5后缀
 `gulp.task('scssify', function () {`
     `return sass('dest/css/*.scss').pipe(gulp.dest('dest/css'));`
 `});`
+
+***
+
+#browser-sync  
+用于开发环境下浏览器自动重载，在代码改变后能够自动刷新浏览器。  
+// 静态服务器
+`var gulp        = require('gulp');`
+`var browserSync = require('browser-sync')`
+`````````gulp.task('browser-sync', function() {`````````
+    `````````browserSync.init({`````````
+        `````````server: {`````````
+            `````````baseDir: "./"`````````
+        `````````}`````````
+    `````````});`````````
+`````````});`````````
+参考链接 http://www.browsersync.cn/docs/gulp/
+browserSync.reload
+// 静态服务器 + 监听 scss/html 文件
+`gulp.task('serve', ['sass'], function() {`
+
+    `browserSync.init({`
+        `server: "./app"`
+    `});`
+
+    `gulp.watch("app/scss/*.scss", ['sass']);`
+    `gulp.watch("app/*.html").on('change', reload);`
+`});`
+
+`// scss编译后的css将注入到浏览器里实现更新`
+`gulp.task('sass', function() {`
+    `return gulp.src("app/scss/*.scss")`
+        `.pipe(sass())`
+        `.pipe(gulp.dest("app/css"))`
+        `.pipe(reload({stream: true}));`
+`});`
+有时候，您可能只是想完全重新加载页面 (例如，处理一堆JS文件后), 但您希望在任务发生后重载。这将在 gulp 4.x.x 时变得更容易, 但现在您可以做到以下几点： (确保您 return 从您的工作流 ，以确保 browserSync.reload() 被调用在正确的时间。  
+// 处理完JS文件后返回流
+`gulp.task('js', function () {`
+    `return gulp.src('js/*js')`
+        `.pipe(browserify())`
+        `.pipe(uglify())`
+        `.pipe(gulp.dest('dist/js'));`
+`});`
+
+`// 创建一个任务确保JS任务完成之前能够继续响应`
+`// 浏览器重载`
+`gulp.task('js-watch', ['js'], browserSync.reload);`
+
+`// 使用默认任务启动Browsersync，监听JS文件`
+`gulp.task('serve', ['js'], function () {`
+
+    `// 从这个项目的根目录启动服务器`
+    `browserSync({`
+        `server: {`
+            `baseDir: "./"`
+        `}`
+    `});`
+
+    `// 添加 browserSync.reload 到任务队列里`
+    `// 所有的浏览器重载后任务完成。`
+    `gulp.watch("js/*.js", ['js-watch']);`
+`});`
+
+***
+
 
