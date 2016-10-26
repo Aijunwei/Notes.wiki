@@ -110,6 +110,19 @@ var rev = require('gulp-rev'); //文件名加md5后缀
     `return sass('dest/css/*.scss').pipe(gulp.dest('dest/css'));`
 `});`
 
+# gulp-minify-css 压缩css  推荐使用gulp-clean-css
+`var minifycss= require('gulp-minify-css');`
+`pipe(minifycss())`
+
+
+`var gulp = require('gulp');`
+`var cleanCSS = require('gulp-clean-css');`
+
+`gulp.task('minify-css', function() {`
+  `return gulp.src('styles/*.css')`
+    `.pipe(cleanCSS({compatibility: 'ie8'}))`
+    `.pipe(gulp.dest('dist'));`
+`});`
 ***
 
 #browser-sync  
