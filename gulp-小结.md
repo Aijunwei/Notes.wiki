@@ -58,7 +58,7 @@ browserSync.reload
         `.pipe(gulp.dest("app/css"))`
         `.pipe(reload({stream: true}));`
 `});`
-
+有时候，您可能只是想完全重新加载页面 (例如，处理一堆JS文件后), 但您希望在任务发生后重载。这将在 gulp 4.x.x 时变得更容易, 但现在您可以做到以下几点： (确保您 return 从您的工作流 ，以确保 browserSync.reload() 被调用在正确的时间。  
 // 处理完JS文件后返回流
 `gulp.task('js', function () {`
     `return gulp.src('js/*js')`
