@@ -86,7 +86,7 @@ browserSync.reload
     `gulp.watch("js/*.js", ['js-watch']);`
 `});`
 
-# gulp-imagemin 压缩图片  
+#  gulp-imagemin 压缩图片  
 Minify PNG, JPEG, GIF and SVG images with imagemin  
 `const gulp = require('gulp');`
 `const imagemin = require('gulp-imagemin');`
@@ -96,7 +96,7 @@ Minify PNG, JPEG, GIF and SVG images with imagemin
         `.pipe(imagemin())`
         `.pipe(gulp.dest('dist/images'))`
 `);`
-#imagemin-pngquant 无损压缩png   
+# imagemin-pngquant 无损压缩png   
 //压缩图片
 `gulp.task('imagemin',['clean:img'],function () {`
     `return gulp.src('./dest/images/*.*')`
@@ -110,10 +110,10 @@ Minify PNG, JPEG, GIF and SVG images with imagemin
      `.pipe(gulp.dest(productDir+'/images'));`
 `});`
 
-# gulp-cache 缓存文件，配合其他任务，不需要每次操作都对所有文件执行，如图片压缩任务
+#  gulp-cache 缓存文件，配合其他任务，不需要每次操作都对所有文件执行，如图片压缩任务
 This keeps an in-memory cache of files (and their contents) that have passed through it. If a file has already passed through on the last run it will not be passed downstream. This means you only process what you need and save time + resources.
 
-# gulp-rev  文件加md5  
+#  gulp-rev  文件加md5  
 [gulp-fev](https://github.com/sindresorhus/gulp-rev)
 可以为文件生成md5戳，并且生成响应的rev-manifest.json文件，可结合gulp-rev-replace对相应的文件进行替换，解决静态文件缓存问题。
 `const gulp = require('gulp');`
@@ -135,7 +135,7 @@ This keeps an in-memory cache of files (and their contents) that have passed thr
     `"css/unicorn.css": "css/unicorn-d41d8cd98f.css",`
     `"js/unicorn.js": "js/unicorn-273c2cin3f.js"`
 `}`
-# 为图片添加md5并且替换css和html的图片
+#  为图片添加md5并且替换css和html的图片
 使用到插件，gulp-rev  
 var rev = require('gulp-rev'); //文件名加md5后缀
 `gulp.task('imagemin',['clean:img'],function () {`
