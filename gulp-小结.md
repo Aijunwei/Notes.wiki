@@ -4,7 +4,7 @@ Generate a data object from a variety of sources: json, front-matter, databases,
 这一个插件是我在使用ejs模板的时候偶然发现的。当时我正苦恼于如何将数据打入到ejs中，以便我通过gulp创造出属于我的html。它绝对是一个利器。
 gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参   
 
-***
+
 `gulp.task('ejs', function(){`
 
    `return gulp.src(tplDir + '/**/*.html')`
