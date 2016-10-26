@@ -29,6 +29,8 @@ gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参
 #browser-sync  
 用于开发环境下浏览器自动重载，在代码改变后能够自动刷新浏览器。  
 // 静态服务器
+`var gulp        = require('gulp');`
+`var browserSync = require('browser-sync')`
 `````````gulp.task('browser-sync', function() {`````````
     `````````browserSync.init({`````````
         `````````server: {`````````
@@ -36,5 +38,25 @@ gulp-ejs,gulp-swig,gulp-jade可以获取gulp-data 返回的Object作为入参
         `````````}`````````
     `````````});`````````
 `````````});`````````
+参考链接 http://www.browsersync.cn/docs/gulp/
+browserSync.reload
+// 静态服务器 + 监听 scss/html 文件
+`gulp.task('serve', ['sass'], function() {`
+
+    `browserSync.init({`
+        `server: "./app"`
+    `});`
+
+    `gulp.watch("app/scss/*.scss", ['sass']);`
+    `gulp.watch("app/*.html").on('change', reload);`
+`});`
+
+`// scss编译后的css将注入到浏览器里实现更新`
+`gulp.task('sass', function() {`
+    `return gulp.src("app/scss/*.scss")`
+        `.pipe(sass())`
+        `.pipe(gulp.dest("app/css"))`
+        `.pipe(reload({stream: true}));`
+`});`
 
 
