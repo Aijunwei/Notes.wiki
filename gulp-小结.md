@@ -78,7 +78,9 @@ This keeps an in-memory cache of files (and their contents) that have passed thr
     `"js/unicorn.js": "js/unicorn-273c2cin3f.js"`
 `}`
 #  为图片添加md5并且替换css和html的图片
-使用到插件，gulp-rev  
+1. gulp-rev 图片添加md5，并且生成rec-manifest.json；
+2. gulp-rev-replace插件进行替换文件名字
+
 var rev = require('gulp-rev'); //文件名加md5后缀
 `gulp.task('imagemin',['clean:img'],function () {`
     `return gulp.src('./dest/images/*.*')`
@@ -91,6 +93,28 @@ var rev = require('gulp-rev'); //文件名加md5后缀
      `.pipe(rev.manifest())`
      `.pipe(gulp.dest(productDir+'/images'));`
 `});`
+//替换css中的图片名字
+`gulp.task('replaceCSSImageName',function(){`
+    `var manifest = gulp.src(productDir+"/images/rev-manifest.json"),`
+        `cssDir=productDir+"/css/*.css";`
+    `return gulp.src([cssDir])`
+        `.pipe(revReplace({manifest:manifest}))`
+        `.pipe(gulp.dest(productDir+"/css"));`
+`});`
+# gulp-htmlmin 压缩html   
+
+
+# gulp-rev-collector 替换md5 js，css
+We can use gulp-rev to cache-bust several assets and generate manifest files for them. Then using gulp-rev-collector we can collect data from several manifest files and replace links to assets in html templates.  
+结合gulp-rev生成的rev-manifiest.json文件来替换html文件中的css和js文件为带md5戳的新文件，解决缓存问题。
+`//revreplace替换MD5串的文件（js,css）,压缩html`
+`gulp.task('rev',function(){`
+   `return gulp.src(['product/**/*.json','dest/**/*.html','dest/*.html'])`
+          `.pipe(revCollector({replaceReved: true}))`
+          `.pipe(minifyHTML({collapseWhitespace: true}))`
+          `.pipe(gulp.dest('./product'));`
+`});`
+
 
 # gulp-uglify压缩js
 //压缩js (md5)
@@ -123,6 +147,22 @@ var rev = require('gulp-rev'); //文件名加md5后缀
     `.pipe(cleanCSS({compatibility: 'ie8'}))`
     `.pipe(gulp.dest('dist'));`
 `});`
+
+# gulp-clean 用于删除目录  
+清空css目录下文件  
+`gulp.task('clean:css',function(){`
+    `return gulp.src(productDir+'/css').pipe(clean());`
+`});`
+
+# copy 
+``gulp.src(".files").pipe(gulp.dest(targetDir))``
+
+# run-sequence 按顺序执行gulp-task（注意：每个task要return，才能确保按顺序）
+`gulp.task('production',function(callback){`
+    `return runSequence('scssify',['minifycss','minifyjs','imagemin'],['copy:js','copy:pdf','rev'],'replaceCSSImageName','replaceHtmlImageName',callback);`
+
+`});`
+
 ***
 
 #browser-sync  
