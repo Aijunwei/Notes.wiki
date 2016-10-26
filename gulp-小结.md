@@ -86,4 +86,66 @@ browserSync.reload
     `gulp.watch("js/*.js", ['js-watch']);`
 `});`
 
+# gulp-imagemin 压缩图片  
+Minify PNG, JPEG, GIF and SVG images with imagemin  
+`const gulp = require('gulp');`
+`const imagemin = require('gulp-imagemin');`
 
+`gulp.task('default', () =>`
+    `gulp.src('src/images/*')`
+        `.pipe(imagemin())`
+        `.pipe(gulp.dest('dist/images'))`
+`);`
+#imagemin-pngquant 无损压缩png   
+//压缩图片
+`gulp.task('imagemin',['clean:img'],function () {`
+    `return gulp.src('./dest/images/*.*')`
+     `.pipe(cache(imagemin({`
+        `progressive: true, //无损压缩jpg,  svgoPlugins:[{removeViewBox: false}]`
+        `use: [pngquant()] //使用pngquant深度压缩png图片`
+     `})))`
+     `.pipe(rev())`
+     `.pipe(gulp.dest(productDir+'/images'))`
+     `.pipe(rev.manifest())`
+     `.pipe(gulp.dest(productDir+'/images'));`
+`});`
+
+# gulp-cache 缓存文件，配合其他任务，不需要每次操作都对所有文件执行，如图片压缩任务
+This keeps an in-memory cache of files (and their contents) that have passed through it. If a file has already passed through on the last run it will not be passed downstream. This means you only process what you need and save time + resources.
+
+# gulp-rev  文件加md5  
+[gulp-fev](https://github.com/sindresorhus/gulp-rev)
+可以为文件生成md5戳，并且生成响应的rev-manifest.json文件，可结合gulp-rev-replace对相应的文件进行替换，解决静态文件缓存问题。
+`const gulp = require('gulp');`
+`const rev = require('gulp-rev');`
+
+`gulp.task('default', () =>`
+    `// by default, gulp would pick `assets/css` as the base,`
+    `// so we need to set it explicitly:`
+    `gulp.src(['assets/css/*.css', 'assets/js/*.js'], {base: 'assets'})`
+        `.pipe(gulp.dest('build/assets'))  // copy original assets to build dir`
+        `.pipe(rev())`
+        `.pipe(gulp.dest('build/assets'))  // write rev'd assets to build dir`
+        `.pipe(rev.manifest())`
+        `.pipe(gulp.dest('build/assets'))  // write manifest to build dir`
+`);`
+`An asset manifest, mapping the original paths to the revisioned paths, will be written to build/assets/rev-manifest.json:`
+
+`{`
+    `"css/unicorn.css": "css/unicorn-d41d8cd98f.css",`
+    `"js/unicorn.js": "js/unicorn-273c2cin3f.js"`
+`}`
+# 为图片添加md5并且替换css和html的图片
+使用到插件，gulp-rev  
+var rev = require('gulp-rev'); //文件名加md5后缀
+`gulp.task('imagemin',['clean:img'],function () {`
+    `return gulp.src('./dest/images/*.*')`
+     `.pipe(cache(imagemin({`
+        `progressive: true, //无损压缩jpg,  svgoPlugins:[{removeViewBox: false}]`
+        `use: [pngquant()] //使用pngquant深度压缩png图片`
+     `})))`
+     `.pipe(rev())`
+     `.pipe(gulp.dest(productDir+'/images'))`
+     `.pipe(rev.manifest())`
+     `.pipe(gulp.dest(productDir+'/images'));`
+`});`
