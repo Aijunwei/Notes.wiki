@@ -27,7 +27,7 @@
 
 # Child Process
 1. child_process 模块用于在主进程中产生子进程，进而充分利用多cpu。  
-2.child_process.spawn(command[, args][, options])  
+2. child_process.spawn(command[, args][, options])  
 `const spawn = require('child_process').spawn;`
 `const ls = spawn('ls', ['-lh', '/usr']);`
 
@@ -43,7 +43,10 @@
   `console.log(`child process exited with code ${code}`);`
 `});`  
 spawn无法添加回调函数。
+
+
 3. child_process.exec(command[, options][, callback])  
+
 `const exec = require('child_process').exec;`
 `exec('cat *.js bad_file | wc -l', (error, stdout, stderr) => {`
   `if (error) {`
@@ -55,6 +58,7 @@ spawn无法添加回调函数。
 `});`  
 命令和参数组合一起使用，后面可以直接添加回调函数  
 4. child_process.execFile(file[, args][, options][, callback])  
+
 5. child_process.fork(modulePath[, args][, options])  
 父子进程之间建立消息通道，使用child.send进行进程间通信，监听message事件。
 `const cp = require('child_process');`
