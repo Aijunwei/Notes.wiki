@@ -148,6 +148,13 @@ _exit_用于重启进程
 
 5. cluster.disconnect([callback])  
 在每一个worker中调用响应的disconnect方法，温和的杀死主进程  
+
+
+6. cluster.fork 用于生成一个进程，worker  
+
+
+7.cluster.worker  当前worker
  
+
 
 
