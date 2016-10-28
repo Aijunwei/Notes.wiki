@@ -78,4 +78,48 @@ And then the child script, 'sub.js' might look like this:
 
 `process.send({ foo: 'bar' });`  
 
+# Cluster  用于管理多个nodejs进程  
+1.Node.js给我们提供了cluster模块，它可以生成多个工作线程来共享同一个TCP连接。  
+首先，Cluster会创建一个master，然后根据你指定的数量复制出多个server app（也被称之为工作线程）。它通过IPC通道与工作线程之间进行通信，并使用内置的负载均衡来更好地处理线程之间的压力，该负载均衡使用了Round-robin算法（也被称之为循环算法）。  
+当使用Round-robin调度策略时，master accepts()所有传入的连接请求，然后将相应的TCP请求处理发送给选中的工作线程（该方式仍然通过IPC来进行通信）。  
+`var cluster = require('cluster');  `
+`var http    = require('http');  `
+`var os      = require('os');`
+
+`var numCPUs = os.cpus().length;`
+
+`if (cluster.isMaster) {  `
+  `// Master:`
+  `// Let's fork as many workers as you have CPU cores`
+
+  `for (var i = 0; i < numCPUs; ++i) {`
+    `cluster.fork();`
+  `}`
+`} else {`
+  `// Worker:`
+  `// Let's spawn a HTTP server`
+  `// (Workers can share any TCP connection.`
+  `//  In this case its a HTTP server)`
+
+  `http.createServer(function(req, res) {`
+    `res.writeHead(200);`
+    `res.end("hello world");`
+  `}).listen(8080);`
+`}`
+2. 使用PM2的方式  
+PM2内部包含了所有上述的处理逻辑，因此你不必对代码做任何修改。我们将上面的代码还原成最原始的形式：  
+`var http = require('http');`
+
+`http.createServer(function(req, res) {  `
+  `res.writeHead(200);`
+  `res.end("hello world");`
+`}).listen(8080);`  
+然后在控制台执行：  
+
+$ pm2 start app.js -i 4  
+
+　-i <number of workers>参数用来告诉PM2以cluster_mode的形式运行你的app（对应的叫fork_mode），后面的数字表示要启动的工作线程的数量。如果给定的数字为0，PM2则会根据你CPU核心的数量来生成对应的工作线程。  
+
+不论什么情况下，保持你的apps一直运行  
+　　如果任意一个工作线程挂掉了，不用担心，PM2会立即将其重启  
 
