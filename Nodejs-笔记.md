@@ -78,10 +78,16 @@ And then the child script, 'sub.js' might look like this:
 
 `process.send({ foo: 'bar' });`  
 
-# Cluster  用于管理多个nodejs进程  
+# Cluster  用于管理多个nodejs进程   
+cluster是一个nodejs内置的模块，用于nodejs多核处理。cluster模块，可以帮助我们简化多进程并行化程序的开发难度，轻松构建一个用于负载均衡的集群。   
 1.Node.js给我们提供了cluster模块，它可以生成多个工作线程来共享同一个TCP连接。  
 首先，Cluster会创建一个master，然后根据你指定的数量复制出多个server app（也被称之为工作线程）。它通过IPC通道与工作线程之间进行通信，并使用内置的负载均衡来更好地处理线程之间的压力，该负载均衡使用了Round-robin算法（也被称之为循环算法）。  
 当使用Round-robin调度策略时，master accepts()所有传入的连接请求，然后将相应的TCP请求处理发送给选中的工作线程（该方式仍然通过IPC来进行通信）。  
+_cluster的工作原理_
+每个worker进程通过使用child_process.fork()函数，基于IPC（Inter-Process Communication，进程间通信），实现与master进程间通信。  
+
+当worker使用server.listen（...）函数时 ，将参数序列传递给master进程。如果master进程已经匹配workers，会将传递句柄给工人。如果master没有匹配好worker，那么会创建一个worker，再传递并句柄传递给worker。
+
 `var cluster = require('cluster');  `
 `var http    = require('http');  `
 `var os      = require('os');`
@@ -122,4 +128,26 @@ $ pm2 start app.js -i 4
 
 不论什么情况下，保持你的apps一直运行  
 　　如果任意一个工作线程挂掉了，不用担心，PM2会立即将其重启  
+
+# Worker 相当于一个process  
+1. Event :disconnect,error,exit,listening,message,online,
+2. worker.disconnect()
+In a worker, this function will close all servers, wait for the 'close' event on those servers, and then disconnect the IPC channel. 
+3. worker.exitedAfterDisconnect 
+在调用kill或者disconnect方法后才存在。 
+4. cluster事件  disconnect exit fork listening message（在worker的message之前调用） online
+
+_exit_用于重启进程
+
+
+`cluster.on('exit', (worker, code, signal) => {`
+  `console.log('worker %d died (%s). restarting...',`
+    `worker.process.pid, signal || code);`
+  `cluster.fork();`
+`});`
+
+5. cluster.disconnect([callback])  
+在每一个worker中调用响应的disconnect方法，温和的杀死主进程  
+ 
+
 
